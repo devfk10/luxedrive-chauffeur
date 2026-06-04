@@ -1,0 +1,586 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Drive — Premium Chauffeur Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a84c;
+  --gold-light:#e8c97a;
+  --gold-dim:#a07c30;
+  --black:#080808;
+  --dark:#0f0f0f;
+  --dark2:#161616;
+  --dark3:#1e1e1e;
+  --white:#f5f3ee;
+  --gray:#888;
+  --border:rgba(201,168,76,0.2);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;transition:background 0.4s,backdrop-filter 0.4s}
+nav.scrolled{background:rgba(8,8,8,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:42px;height:42px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold);letter-spacing:0.05em}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--white);letter-spacing:0.15em;text-transform:uppercase}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{text-decoration:none;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,243,238,0.65);transition:color 0.3s;font-weight:500}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 22px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,8,8,0.92) 0%,rgba(8,8,8,0.65) 50%,rgba(8,8,8,0.3) 100%),url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1600&q=80') center/cover no-repeat}
+.hero-content{position:relative;z-index:2;padding:0 5%;max-width:700px}
+.hero-tag{font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+.hero-tag::before{content:'';display:inline-block;width:40px;height:1px;background:var(--gold)}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,6vw,82px);font-weight:600;line-height:1.05;letter-spacing:0.02em;color:var(--white);margin-bottom:24px;opacity:0;animation:fadeUp 0.8s 0.5s forwards}
+.hero-h1 span{color:var(--gold)}
+.hero-sub{font-size:15px;color:rgba(245,243,238,0.6);line-height:1.8;max-width:420px;margin-bottom:40px;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
+.hero-btns{display:flex;gap:16px;opacity:0;animation:fadeUp 0.8s 0.9s forwards}
+.btn-gold{background:var(--gold);color:var(--black);padding:14px 36px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);padding:14px 36px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;border:1px solid rgba(245,243,238,0.3);cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 0.8s 1.2s forwards}
+.hero-scroll span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s infinite}
+.hero-stats{position:absolute;bottom:60px;right:5%;display:flex;gap:40px;opacity:0;animation:fadeUp 0.8s 1s forwards}
+.stat{text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--gold);line-height:1}
+.stat-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-top:4px}
+
+/* ── SECTION COMMON ── */
+section{padding:100px 5%}
+.section-tag{font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--gold)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,52px);font-weight:600;line-height:1.1;color:var(--white);margin-bottom:16px}
+.section-title span{color:var(--gold)}
+.section-sub{font-size:14px;color:var(--gray);line-height:1.8;max-width:520px;font-weight:300}
+.divider{width:60px;height:1px;background:var(--gold);margin:24px 0}
+
+/* ── SERVICES ── */
+#services{background:var(--dark)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:24px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.svc-card{background:var(--dark2);padding:48px 36px;position:relative;overflow:hidden;transition:all 0.4s;cursor:default}
+.svc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card:hover{background:var(--dark3);transform:translateY(-4px)}
+.svc-number{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:rgba(201,168,76,0.08);position:absolute;top:20px;right:24px;line-height:1;pointer-events:none}
+.svc-icon{width:52px;height:52px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.svc-icon svg{width:24px;height:24px;fill:var(--gold)}
+.svc-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--white);margin-bottom:14px;letter-spacing:0.03em}
+.svc-text{font-size:13px;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:28px}
+.svc-link{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;transition:gap 0.3s}
+.svc-link:hover{gap:14px}
+.svc-link::after{content:'→'}
+
+/* ── WHY US ── */
+#why{background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-image{position:relative}
+.why-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;background:url('https://images.unsplash.com/photo-1511527844068-006b95d162c2?w=800&q=80') center/cover no-repeat}
+.why-badge{position:absolute;bottom:-24px;right:-24px;background:var(--gold);padding:28px;text-align:center}
+.why-badge-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:var(--black);line-height:1}
+.why-badge-text{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--black);margin-top:4px;font-weight:600}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.why-feat{display:flex;gap:16px;align-items:flex-start}
+.why-feat-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.why-feat-icon svg{width:16px;height:16px;fill:var(--gold)}
+.why-feat-title{font-size:14px;font-weight:500;color:var(--white);margin-bottom:6px;letter-spacing:0.03em}
+.why-feat-text{font-size:12px;color:var(--gray);line-height:1.7;font-weight:300}
+
+/* ── FLEET ── */
+#fleet{background:var(--dark)}
+.fleet-header{text-align:center;margin-bottom:64px}
+.fleet-header .section-tag{justify-content:center}
+.fleet-header .divider{margin:24px auto}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.fleet-card{background:var(--dark2);overflow:hidden;position:relative;cursor:default}
+.fleet-img{width:100%;aspect-ratio:16/10;background:var(--dark3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.fleet-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.fleet-card:hover .fleet-img img{transform:scale(1.06)}
+.fleet-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.6) 0%,transparent 60%);opacity:0;transition:opacity 0.4s}
+.fleet-card:hover .fleet-overlay{opacity:1}
+.fleet-info{padding:24px}
+.fleet-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--white);margin-bottom:4px}
+.fleet-cat{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)}
+.fleet-specs{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.fleet-spec{font-size:11px;color:var(--gray)}
+.fleet-spec span{color:var(--white);font-weight:500}
+
+/* ── QUOTE ── */
+#quote{background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.quote-left{padding-top:20px}
+.quote-promise{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.promise-item{display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(245,243,238,0.7)}
+.promise-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.quote-form-wrap{background:var(--dark2);border:1px solid var(--border);padding:48px}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--white);margin-bottom:4px}
+.form-subtitle{font-size:12px;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:36px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold)}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);color:var(--white);padding:12px 16px;font-family:'Jost',sans-serif;font-size:13px;outline:none;transition:border-color 0.3s;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,243,238,0.25)}
+.form-group select option{background:var(--dark2);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{margin-top:24px;background:var(--gold);color:var(--black);padding:16px;width:100%;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;transition:all 0.3s}
+.form-submit:hover{background:var(--gold-light)}
+.form-note{font-size:11px;color:var(--gray);text-align:center;margin-top:14px}
+.success-msg{display:none;text-align:center;padding:20px;color:var(--gold);font-size:13px;letter-spacing:0.1em}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--dark);text-align:center}
+.testi-header{margin-bottom:64px}
+.testi-header .section-tag{justify-content:center}
+.testi-header .divider{margin:24px auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.testi-card{background:var(--dark2);padding:40px 32px;text-align:left;position:relative}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:80px;color:var(--gold);line-height:0.6;margin-bottom:20px;opacity:0.4}
+.testi-text{font-size:14px;color:rgba(245,243,238,0.7);line-height:1.8;font-weight:300;font-style:italic;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--black);flex-shrink:0}
+.testi-name{font-size:13px;font-weight:500;color:var(--white)}
+.testi-role{font-size:11px;color:var(--gray);margin-top:2px}
+.testi-stars{display:flex;gap:3px;margin-bottom:16px}
+.star{color:var(--gold);font-size:13px}
+
+/* ── CONTACT ── */
+#contact{background:var(--black)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:32px;margin-top:40px}
+.contact-item{display:flex;gap:20px;align-items:flex-start}
+.contact-icon{width:48px;height:48px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:20px;height:20px;fill:var(--gold)}
+.contact-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.contact-value{font-size:14px;color:var(--white);font-weight:400}
+.contact-map{background:var(--dark2);border:1px solid var(--border);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.contact-map iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.social-links{display:flex;gap:12px;margin-top:32px}
+.social-link{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;transition:all 0.3s;font-size:13px}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:32px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:11px;color:var(--gray);letter-spacing:0.08em}
+.footer-copy span{color:var(--gold)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:11px;color:var(--gray);text-decoration:none;letter-spacing:0.08em;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:0.4;transform:scaleY(0.6)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  #services section,#fleet section{padding:60px 5%}
+  .services-grid,.fleet-grid,.testi-grid{grid-template-columns:1fr}
+  #why,#quote,#contact .contact-inner{grid-template-columns:1fr;gap:40px}
+  .why-badge{bottom:-16px;right:-12px;padding:18px}
+  .why-features{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .form-row{grid-template-columns:1fr}
+  section{padding:64px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <div class="logo-icon">LD</div>
+    <div class="logo-text">Luxe Drive</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Promise</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#quote" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Chauffeur Service — London & Beyond</div>
+    <h1 class="hero-h1">Unmatched Luxury.<br><span>Professional</span> Drivers.</h1>
+    <p class="hero-sub">Experience premium, reliable chauffeur services across London & beyond. Where every journey becomes a statement.</p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-gold">Book Now</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Journeys Completed</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Client Rating</div></div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Our Premium <span>Services</span></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="section-sub">Every service is tailored to deliver the highest standard of comfort, discretion, and punctuality.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-number">01</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      </div>
+      <div class="svc-title">Airport Transfers</div>
+      <div class="svc-text">Punctual & stress-free airport pickups and drop-offs. Flight tracking included. Available 24/7 for all major London airports.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.1s">
+      <div class="svc-number">02</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-8-2h4v2h-4V5zm8 15H4V9h16v11z"/></svg>
+      </div>
+      <div class="svc-title">Corporate Travel</div>
+      <div class="svc-text">Business class experience for executives. Confidential, professional, and immaculate. Monthly accounts available for corporate clients.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.2s">
+      <div class="svc-number">03</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      </div>
+      <div class="svc-title">Special Events</div>
+      <div class="svc-text">Elegant & stylish journeys for weddings, galas, and VIP occasions. Arrive in absolute style with our luxury fleet.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.3s">
+      <div class="svc-number">04</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      </div>
+      <div class="svc-title">Hourly Hire</div>
+      <div class="svc-text">Flexible hourly chauffeur hire for shopping, city tours, or back-and-forth meetings. Your driver stays with you all day.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.4s">
+      <div class="svc-number">05</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.8 21.2L16 13l6-5.2-7.9-.7L12 1 9.9 7.1 2 7.8l6 5.2-1.8 8.2L12 17l5.8 4.2z"/></svg>
+      </div>
+      <div class="svc-title">VIP Protection</div>
+      <div class="svc-text">Discreet, trained security-vetted chauffeurs for high-profile clients requiring an elevated level of personal safety.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:0.5s">
+      <div class="svc-number">06</div>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div class="svc-title">Long Distance</div>
+      <div class="svc-text">Comfortable long-distance journeys across the UK and Europe. No compromise on luxury, no matter the miles.</div>
+      <a href="#quote" class="svc-link">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-image reveal">
+    <div class="why-img-main"></div>
+    <div class="why-badge">
+      <div class="why-badge-num">12+</div>
+      <div class="why-badge-text">Years of Excellence</div>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.2s">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The Luxe Drive <span>Promise</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">We don't just drive you from A to B. We deliver an experience that exceeds every expectation, every single time.</p>
+    <div class="why-features">
+      <div class="why-feat">
+        <div class="why-feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <div><div class="why-feat-title">Always On Time</div><div class="why-feat-text">We track your flight and adjust automatically. Never wait, never rush.</div></div>
+      </div>
+      <div class="why-feat">
+        <div class="why-feat-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <div><div class="why-feat-title">Safety First</div><div class="why-feat-text">All drivers are DBS checked, fully licensed and professionally trained.</div></div>
+      </div>
+      <div class="why-feat">
+        <div class="why-feat-icon"><svg viewBox="0 0 24 24"><path d="M20 7h-4V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z"/></svg></div>
+        <div><div class="why-feat-title">Luxury Fleet</div><div class="why-feat-text">Immaculately maintained Mercedes, BMW, and Range Rover vehicles.</div></div>
+      </div>
+      <div class="why-feat">
+        <div class="why-feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></div>
+        <div><div class="why-feat-title">24/7 Available</div><div class="why-feat-text">Round the clock service. Book online or call anytime, day or night.</div></div>
+      </div>
+    </div>
+    <a href="#quote" class="btn-gold" style="margin-top:40px;display:inline-block">Book Your Ride</a>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="fleet-header reveal">
+    <div class="section-tag">Our Vehicles</div>
+    <h2 class="section-title">The <span>Fleet</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub" style="margin:0 auto">Every vehicle in our fleet is meticulously maintained and equipped for the ultimate comfort.</p>
+  </div>
+  <div class="fleet-grid">
+    <div class="fleet-card reveal">
+      <div class="fleet-img">
+        <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=600&q=80" alt="Mercedes S-Class">
+        <div class="fleet-overlay"></div>
+      </div>
+      <div class="fleet-info">
+        <div class="fleet-name">Mercedes S-Class</div>
+        <div class="fleet-cat">Executive Saloon</div>
+        <div class="fleet-specs">
+          <div class="fleet-spec">Seats: <span>3</span></div>
+          <div class="fleet-spec">Class: <span>Executive</span></div>
+          <div class="fleet-spec">Wi-Fi: <span>Yes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal" style="transition-delay:0.1s">
+      <div class="fleet-img">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80" alt="BMW 7 Series">
+        <div class="fleet-overlay"></div>
+      </div>
+      <div class="fleet-info">
+        <div class="fleet-name">BMW 7 Series</div>
+        <div class="fleet-cat">Luxury Saloon</div>
+        <div class="fleet-specs">
+          <div class="fleet-spec">Seats: <span>3</span></div>
+          <div class="fleet-spec">Class: <span>Luxury</span></div>
+          <div class="fleet-spec">Wi-Fi: <span>Yes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal" style="transition-delay:0.2s">
+      <div class="fleet-img">
+        <img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=600&q=80" alt="Range Rover">
+        <div class="fleet-overlay"></div>
+      </div>
+      <div class="fleet-info">
+        <div class="fleet-name">Range Rover Vogue</div>
+        <div class="fleet-cat">Luxury SUV</div>
+        <div class="fleet-specs">
+          <div class="fleet-spec">Seats: <span>4</span></div>
+          <div class="fleet-spec">Class: <span>Premium</span></div>
+          <div class="fleet-spec">Wi-Fi: <span>Yes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="quote">
+  <div class="quote-left reveal">
+    <div class="section-tag">Reserve Your Journey</div>
+    <h2 class="section-title">Book Your <span>Journey</span> Today</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Fill in your details and we'll get back to you within the hour with a personalised quote.</p>
+    <div class="quote-promise">
+      <div class="promise-item"><div class="promise-dot"></div>No hidden charges — transparent pricing</div>
+      <div class="promise-item"><div class="promise-dot"></div>Response within 60 minutes</div>
+      <div class="promise-item"><div class="promise-dot"></div>Free cancellation up to 24 hours</div>
+      <div class="promise-item"><div class="promise-dot"></div>Available 24 hours, 7 days a week</div>
+    </div>
+  </div>
+  <div class="quote-form-wrap reveal" style="transition-delay:0.2s">
+    <div class="form-title">Get a Quote</div>
+    <div class="form-subtitle">Book Your Journey Today</div>
+    <form id="quoteForm" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+44 7700 000000" required></div>
+        <div class="form-group"><label>Date of Travel</label><input type="date" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Pickup Location</label><input type="text" placeholder="Address or airport" required></div>
+        <div class="form-group"><label>Drop-off Location</label><input type="text" placeholder="Destination address"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Service Type</label>
+          <select>
+            <option value="">Select service...</option>
+            <option>Airport Transfer</option>
+            <option>Corporate Travel</option>
+            <option>Special Event</option>
+            <option>Hourly Hire</option>
+            <option>Long Distance</option>
+            <option>VIP Protection</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Passengers</label>
+          <select>
+            <option>1 Passenger</option>
+            <option>2 Passengers</option>
+            <option>3 Passengers</option>
+            <option>4+ Passengers</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full"><label>Special Requests</label><textarea placeholder="Any special requirements, flight number, child seats, etc."></textarea></div>
+      </div>
+      <button type="submit" class="form-submit">Request Quote →</button>
+      <div class="form-note">Your details are kept strictly confidential.</div>
+      <div class="success-msg" id="successMsg">✓ &nbsp;Thank you! We'll be in touch within the hour.</div>
+    </form>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-tag">Client Reviews</div>
+    <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Absolutely first class service. The driver was there before I even landed, car was spotless and the journey was smooth. I won't use anyone else for my London trips.</div>
+      <div class="testi-author"><div class="testi-avatar">JH</div><div><div class="testi-name">James Harrison</div><div class="testi-role">Managing Director, London</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.15s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Used Luxe Drive for our wedding day. Everything was perfect — the car, the driver's professionalism, the timing. It made our special day even more memorable.</div>
+      <div class="testi-author"><div class="testi-avatar">SP</div><div><div class="testi-name">Sophia Patterson</div><div class="testi-role">Wedding Client, Surrey</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.3s">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Our corporate account with Luxe Drive has been seamless. Our executives always arrive relaxed and on time. The discretion and reliability are unmatched in London.</div>
+      <div class="testi-author"><div class="testi-avatar">MC</div><div><div class="testi-name">Marcus Chen</div><div class="testi-role">CEO, Finance Firm</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag reveal">Get In Touch</div>
+      <h2 class="section-title reveal">Contact <span>Us</span></h2>
+      <div class="divider reveal"></div>
+      <div class="contact-items">
+        <div class="contact-item reveal">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div><div class="contact-label">Phone</div><div class="contact-value">+44 (0) 123 456 7890</div></div>
+        </div>
+        <div class="contact-item reveal" style="transition-delay:0.1s">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-value">info@luxedrive.co.uk</div></div>
+        </div>
+        <div class="contact-item reveal" style="transition-delay:0.2s">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><div class="contact-label">Based In</div><div class="contact-value">London, United Kingdom</div></div>
+        </div>
+      </div>
+      <div class="social-links reveal">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="contact-map">
+        <!-- Live Dark-Themed Google Maps Embed Code -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158858.182370724!2d-0.24168144921183103!3d51.5287718408761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2sbd!4v1717520000000!5m2!1sen!2sbd" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 <span>Luxe Drive</span> Chauffeurs Ltd. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#quote">Book Now</a>
+  </div>
+</footer>
+
+<script>
+// NAV scroll effect
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  
+  // Active link
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(s => {
+    const top = s.offsetTop - 80;
+    const bot = top + s.offsetHeight;
+    const link = document.querySelector(`nav a[href="#${s.id}"]`);
+    if(link) {
+      if(window.scrollY >= top && window.scrollY < bot) link.classList.add('active');
+      else link.classList.remove('active');
+    }
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form submit
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    e.target.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }, 1200);
+}
+</script>
+</body>
+</html>
